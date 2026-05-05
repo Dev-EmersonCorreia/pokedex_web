@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pokédex</h1>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Buscar Pokémon...">
+      <button onclick="searchPokemon()">Buscar</button>
+    </div>
+    <div class="buttons">
+      <button id="prevBtn" onclick="prevPage()">Página anterior</button>
+      <button id="favoritesBtn" onclick="toggleFavorites()">Mostrar Favoritos</button>
+      <button id="nextBtn" onclick="nextPage()">Próxima página</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading">Carregando...</div>
+    <div id="error" style="display: none;">Erro ao carregar os dados.</div>
+    <div id="noResults" style="display: none;">Nenhum Pokémon encontrado.</div>
+    <div id="pokemonContainer" class="pokemon-grid"></div>
+  </main>
+
+  <div id="pokemonModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
